@@ -1,6 +1,5 @@
 {
   "version": 2,
-  "name": "shakti-portfolio",
   "builds": [
     { "src": "index.html", "use": "@vercel/static" }
   ],

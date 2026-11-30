@@ -1,38 +1,33 @@
 /**
- * SHAKTI KUMAR SINGH — PROFESSIONAL CS & AI PORTFOLIO
+ * SHAKTI SINGH RAJPUT - CS & AI ENGINEERING PORTFOLIO
  * Interactive Engine:
- * - 3D Perspective Tilt on Gateway OS Window
- * - Terminal Typewriter Effect
- * - Staged Page-by-Page Viewport Intersection Observers (Top Nav & Side Pager)
- * - Keyboard (ArrowUp / ArrowDown / PageUp / PageDown) Navigation
- * - Chilin' Spice Theme Switcher (Dark & Warm Sandstone Light)
- * - One-Click Clipboard Copy
- * - Interactive Contact Form Dispatch
- * - Responsive Mobile Drawer Navigation
+ * 1. OS Window 3D Perspective Mouse Tilt & Micro-Interactions
+ * 2. IntersectionObserver Viewport Section Tracker (Sync Top Nav & Side Pager)
+ * 3. S&AI Pull Requests Live Search & Tag Filter (10 PRs)
+ * 4. Email Clipboard Copy with Instant Feedback
+ * 5. Functional Contact Form with Client-Side Validation & Mailto Prefill
+ * 6. Responsive Mobile Navigation Toggle
  */
 
 document.addEventListener('DOMContentLoaded', () => {
   initGatewayWindow();
-  initTerminalTypewriter();
-  initSectionObservers();
-  initSmoothNav();
-  initKeyboardNavigation();
-  initThemeToggle();
-  initClipboardCopy();
-  initContactDispatch();
+  initSectionTracker();
+  initPrFilters();
+  initCopyEmail();
+  initContactForm();
   initMobileNav();
+  initCertModal();
 });
 
 /* ==========================================================================
-   1. GATEWAY OS WINDOW 3D PERSPECTIVE & MICRO-INTERACTIONS
+   1. GATEWAY OPENING OS WINDOW INTERACTIVITY
    ========================================================================== */
 function initGatewayWindow() {
   const windowWrapper = document.getElementById('opening-window');
   const windowCard = windowWrapper ? windowWrapper.querySelector('.os-window-card') : null;
   const btnOpen = document.getElementById('btn-open-portfolio');
-  const scrollHint = document.querySelector('.scroll-down-hint');
 
-  // Subtle 3D perspective tilt on desktop
+  // Interactive 3D mouse perspective tilt on desktop
   if (windowWrapper && windowCard && window.innerWidth > 1024) {
     windowWrapper.addEventListener('mousemove', (e) => {
       const rect = windowWrapper.getBoundingClientRect();
@@ -42,7 +37,7 @@ function initGatewayWindow() {
       const centerX = rect.width / 2;
       const centerY = rect.height / 2;
 
-      const rotateX = ((y - centerY) / centerY) * -5; // Subtle max 5 deg
+      const rotateX = ((y - centerY) / centerY) * -5;
       const rotateY = ((x - centerX) / centerX) * 5;
 
       windowCard.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-2px)`;
@@ -53,92 +48,38 @@ function initGatewayWindow() {
     });
   }
 
-  // Window Traffic Light Controls
+  // Window Traffic Lights Micro-Interactions
   const trafficLights = document.querySelectorAll('.window-traffic-lights .light');
   trafficLights.forEach(light => {
     light.addEventListener('click', () => {
       if (!windowCard) return;
       if (light.classList.contains('yellow')) {
         windowCard.style.transform = 'scale(0.97)';
-        setTimeout(() => {
-          windowCard.style.transform = '';
-        }, 280);
+        setTimeout(() => { windowCard.style.transform = ''; }, 300);
       } else if (light.classList.contains('green')) {
         scrollToSection('about');
       } else if (light.classList.contains('red')) {
         windowCard.style.transform = 'translateX(-6px)';
-        setTimeout(() => { windowCard.style.transform = 'translateX(6px)'; }, 70);
-        setTimeout(() => { windowCard.style.transform = 'translateX(-4px)'; }, 140);
-        setTimeout(() => { windowCard.style.transform = ''; }, 210);
+        setTimeout(() => { windowCard.style.transform = 'translateX(6px)'; }, 80);
+        setTimeout(() => { windowCard.style.transform = 'translateX(-4px)'; }, 160);
+        setTimeout(() => { windowCard.style.transform = ''; }, 240);
       }
     });
   });
 
-  // CTA Click handlers
+  // Explore Dossier Button Action
   if (btnOpen) {
-    btnOpen.addEventListener('click', () => scrollToSection('about'));
-  }
-
-  if (scrollHint) {
-    scrollHint.addEventListener('click', (e) => {
-      e.preventDefault();
+    btnOpen.addEventListener('click', () => {
       scrollToSection('about');
     });
   }
 }
 
 /* ==========================================================================
-   2. TERMINAL TYPEWRITER EFFECT
+   2. INTERSECTION OBSERVER FOR ACTIVE SECTION TRACKING
    ========================================================================== */
-function initTerminalTypewriter() {
-  const target = document.getElementById('gateway-typed-text');
-  if (!target) return;
-
-  const commands = [
-    'python3 -m unittest discover -s course-labs/r33-t041 -p "test_*.py"',
-    'pytest course-labs/r33-t050/test_pipeline.py --tb=short',
-    'python3 -c "from pipeline import SafePretrainedPipeline; print(\'No Pickle!\')"',
-    'git status --short # All 10 tasks committed and verified clean'
-  ];
-
-  let commandIdx = 0;
-  let charIdx = 0;
-  let isDeleting = false;
-  let delay = 75;
-
-  function typeLoop() {
-    const currentText = commands[commandIdx];
-
-    if (isDeleting) {
-      target.textContent = currentText.substring(0, charIdx - 1);
-      charIdx--;
-      delay = 35;
-    } else {
-      target.textContent = currentText.substring(0, charIdx + 1);
-      charIdx++;
-      delay = 60 + Math.random() * 40;
-    }
-
-    if (!isDeleting && charIdx === currentText.length) {
-      delay = 2400; // Pause at end of command
-      isDeleting = true;
-    } else if (isDeleting && charIdx === 0) {
-      isDeleting = false;
-      commandIdx = (commandIdx + 1) % commands.length;
-      delay = 500;
-    }
-
-    setTimeout(typeLoop, delay);
-  }
-
-  setTimeout(typeLoop, 800);
-}
-
-/* ==========================================================================
-   3. SECTION INTERSECTION OBSERVERS (TOP NAV & SIDE PAGER)
-   ========================================================================== */
-function initSectionObservers() {
-  const sections = document.querySelectorAll('.page-view');
+function initSectionTracker() {
+  const sections = document.querySelectorAll('section[id]');
   const navLinks = document.querySelectorAll('.nav-link');
   const pagerDots = document.querySelectorAll('.pager-dot');
 
@@ -146,36 +87,36 @@ function initSectionObservers() {
 
   const observerOptions = {
     root: null,
-    rootMargin: '-35% 0px -45% 0px',
+    rootMargin: '-30% 0px -40% 0px',
     threshold: 0
   };
 
   const observer = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
       if (entry.isIntersecting) {
-        const activeId = entry.target.getAttribute('id');
-        updateActiveStates(activeId);
+        const id = entry.target.getAttribute('id');
+        setActiveSection(id);
       }
     });
   }, observerOptions);
 
-  sections.forEach(section => observer.observe(section));
+  sections.forEach(sec => observer.observe(sec));
 
-  function updateActiveStates(currentId) {
-    // Update Top Navigation
+  function setActiveSection(id) {
+    // Update top navigation menu links
     navLinks.forEach(link => {
-      const href = link.getAttribute('href').replace('#', '');
-      if (href === currentId) {
+      const targetSec = link.getAttribute('data-section') || link.getAttribute('href').replace('#', '');
+      if (targetSec === id) {
         link.classList.add('active');
       } else {
         link.classList.remove('active');
       }
     });
 
-    // Update Side Pager Dots
+    // Update side pager indicator dots
     pagerDots.forEach(dot => {
-      const href = dot.getAttribute('href').replace('#', '');
-      if (href === currentId) {
+      const dotHref = dot.getAttribute('href').replace('#', '');
+      if (dotHref === id) {
         dot.classList.add('active');
       } else {
         dot.classList.remove('active');
@@ -184,218 +125,234 @@ function initSectionObservers() {
   }
 }
 
-/* ==========================================================================
-   4. SMOOTH SCROLL NAVIGATION HELPER
-   ========================================================================== */
 function scrollToSection(sectionId) {
   const target = document.getElementById(sectionId);
-  if (!target) return;
-
-  const topOffset = sectionId === 'gateway' ? 0 : 64;
-  const elementPosition = target.getBoundingClientRect().top;
-  const offsetPosition = elementPosition + window.pageYOffset - topOffset;
-
-  window.scrollTo({
-    top: offsetPosition,
-    behavior: 'smooth'
-  });
-}
-
-function initSmoothNav() {
-  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-    anchor.addEventListener('click', function(e) {
-      const href = this.getAttribute('href');
-      if (href === '#') return;
-
-      const targetId = href.substring(1);
-      const targetElement = document.getElementById(targetId);
-
-      if (targetElement) {
-        e.preventDefault();
-        scrollToSection(targetId);
-
-        // Close mobile nav if open
-        const navMenu = document.getElementById('nav-menu');
-        const mobileToggle = document.getElementById('mobile-nav-toggle');
-        if (navMenu && navMenu.classList.contains('open')) {
-          navMenu.classList.remove('open');
-          if (mobileToggle) mobileToggle.setAttribute('aria-expanded', 'false');
-        }
-      }
-    });
-  });
-}
-
-/* ==========================================================================
-   5. KEYBOARD PAGE PAGING (ArrowUp / ArrowDown / PageUp / PageDown)
-   ========================================================================== */
-function initKeyboardNavigation() {
-  const sectionIds = ['gateway', 'about', 'skills', 'contributions', 'projects', 'education', 'contact'];
-
-  window.addEventListener('keydown', (e) => {
-    // Don't intercept when user is typing in forms
-    const activeTagName = document.activeElement ? document.activeElement.tagName.toLowerCase() : '';
-    if (activeTagName === 'input' || activeTagName === 'textarea' || activeTagName === 'select') {
-      return;
-    }
-
-    if (e.key === 'ArrowDown' || e.key === 'PageDown') {
-      e.preventDefault();
-      navigateToNextSection(1);
-    } else if (e.key === 'ArrowUp' || e.key === 'PageUp') {
-      e.preventDefault();
-      navigateToNextSection(-1);
-    }
-  });
-
-  function navigateToNextSection(direction) {
-    const currentScroll = window.pageYOffset + 120;
-    let currentIndex = 0;
-
-    sectionIds.forEach((id, idx) => {
-      const el = document.getElementById(id);
-      if (el && el.offsetTop <= currentScroll) {
-        currentIndex = idx;
-      }
-    });
-
-    const nextIndex = Math.max(0, Math.min(sectionIds.length - 1, currentIndex + direction));
-    scrollToSection(sectionIds[nextIndex]);
+  if (target) {
+    target.scrollIntoView({ behavior: 'smooth' });
   }
 }
 
 /* ==========================================================================
-   6. THEME TOGGLE (CHILIN' SPICE DARK & WARM SANDSTONE LIGHT)
+   3. S&AI PULL REQUESTS SEARCH & CATEGORY FILTER
    ========================================================================== */
-function initThemeToggle() {
-  const themeToggleBtn = document.getElementById('theme-toggle');
-  const body = document.body;
+function initPrFilters() {
+  const searchBox = document.getElementById('pr-search-box');
+  const filterPills = document.querySelectorAll('#pr-filter-pills .filter-pill');
+  const prCards = document.querySelectorAll('.pr-item-card');
 
-  // Restore saved preference or system preference
-  const savedTheme = localStorage.getItem('portfolio-theme');
-  if (savedTheme === 'light') {
-    body.classList.remove('theme-dark');
-    body.classList.add('theme-light');
-  } else {
-    body.classList.add('theme-dark');
-    body.classList.remove('theme-light');
-  }
+  if (!prCards.length) return;
 
-  if (themeToggleBtn) {
-    themeToggleBtn.addEventListener('click', () => {
-      if (body.classList.contains('theme-dark')) {
-        body.classList.remove('theme-dark');
-        body.classList.add('theme-light');
-        localStorage.setItem('portfolio-theme', 'light');
+  let activeCategory = 'all';
+  let searchQuery = '';
+
+  function applyPrFilters() {
+    prCards.forEach(card => {
+      const task = (card.getAttribute('data-task') || '').toLowerCase();
+      const tags = (card.getAttribute('data-tags') || '').toLowerCase();
+      const text = card.textContent.toLowerCase();
+
+      const matchesCategory = (activeCategory === 'all') || tags.includes(activeCategory);
+      const matchesSearch = !searchQuery || task.includes(searchQuery) || text.includes(searchQuery);
+
+      if (matchesCategory && matchesSearch) {
+        card.style.display = 'flex';
       } else {
-        body.classList.remove('theme-light');
-        body.classList.add('theme-dark');
-        localStorage.setItem('portfolio-theme', 'dark');
+        card.style.display = 'none';
       }
     });
   }
+
+  // Search input event
+  if (searchBox) {
+    searchBox.addEventListener('input', (e) => {
+      searchQuery = e.target.value.trim().toLowerCase();
+      applyPrFilters();
+    });
+  }
+
+  // Filter button clicks
+  filterPills.forEach(pill => {
+    pill.addEventListener('click', () => {
+      filterPills.forEach(p => p.classList.remove('active'));
+      pill.classList.add('active');
+      activeCategory = pill.getAttribute('data-filter');
+      applyPrFilters();
+    });
+  });
 }
 
 /* ==========================================================================
-   7. ONE-CLICK CLIPBOARD COPY
+   4. QUICK EMAIL COPY TO CLIPBOARD
    ========================================================================== */
-function initClipboardCopy() {
+function initCopyEmail() {
   const copyBtn = document.getElementById('btn-copy-email');
-  if (!copyBtn) return;
+  const label = document.getElementById('copy-btn-label');
+  const emailVal = document.getElementById('email-text-val');
+
+  if (!copyBtn || !emailVal) return;
 
   copyBtn.addEventListener('click', async () => {
-    const textToCopy = copyBtn.getAttribute('data-clipboard') || 'shaktikumarsingh19300@gmail.com';
-    const copyLabel = copyBtn.querySelector('.copy-text');
-
+    const textToCopy = emailVal.textContent.trim();
     try {
-      await navigator.clipboard.writeText(textToCopy);
-      if (copyLabel) {
-        const originalText = copyLabel.textContent;
-        copyLabel.textContent = 'Copied!';
-        copyBtn.style.borderColor = 'var(--accent-green)';
-        copyBtn.style.color = 'var(--accent-green)';
-
-        setTimeout(() => {
-          copyLabel.textContent = originalText;
-          copyBtn.style.borderColor = '';
-          copyBtn.style.color = '';
-        }, 2000);
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(textToCopy);
+      } else {
+        const textarea = document.createElement('textarea');
+        textarea.value = textToCopy;
+        document.body.appendChild(textarea);
+        textarea.select();
+        document.execCommand('copy');
+        document.body.removeChild(textarea);
       }
+      
+      const originalText = label.textContent;
+      label.textContent = '✓ Copied!';
+      copyBtn.style.background = 'var(--status-green)';
+      copyBtn.style.color = '#fff';
+
+      setTimeout(() => {
+        label.textContent = originalText;
+        copyBtn.style.background = '';
+        copyBtn.style.color = '';
+      }, 2400);
     } catch (err) {
-      console.warn('Clipboard write failed, using prompt fallback', err);
-      window.prompt('Copy email address:', textToCopy);
+      console.error('Copy failed:', err);
+      label.textContent = 'Failed';
+      setTimeout(() => { label.textContent = 'Copy Email'; }, 2000);
     }
   });
 }
 
 /* ==========================================================================
-   8. INTERACTIVE CONTACT FORM DISPATCH (MAILTO GENERATOR)
+   5. INTERACTIVE CONTACT FORM WITH MAILTO DISPATCH
    ========================================================================== */
-function initContactDispatch() {
-  const form = document.getElementById('contact-dispatch-form');
-  const statusMsg = document.getElementById('dispatch-status-msg');
+function initContactForm() {
+  const form = document.getElementById('portfolio-contact-form');
   if (!form) return;
+
+  const nameInput = document.getElementById('contact-name');
+  const emailInput = document.getElementById('contact-email');
+  const subjectInput = document.getElementById('contact-subject');
+  const messageInput = document.getElementById('contact-message');
+  const successBanner = document.getElementById('form-success-banner');
+
+  const nameError = document.getElementById('name-error');
+  const emailError = document.getElementById('email-error');
+  const messageError = document.getElementById('message-error');
 
   form.addEventListener('submit', (e) => {
     e.preventDefault();
 
-    const name = document.getElementById('contact-name').value.trim();
-    const subject = document.getElementById('contact-subject').value;
-    const message = document.getElementById('contact-message').value.trim();
+    let isValid = true;
 
-    if (!name || !message) {
-      if (statusMsg) {
-        statusMsg.className = 'dispatch-status-msg error';
-        statusMsg.textContent = 'Please fill out your name and message summary.';
-      }
-      return;
+    // Name validation
+    if (!nameInput.value.trim()) {
+      nameError.style.display = 'block';
+      nameInput.style.borderColor = '#ef4444';
+      isValid = false;
+    } else {
+      nameError.style.display = 'none';
+      nameInput.style.borderColor = '';
     }
 
-    const emailRecipient = 'shaktikumarsingh19300@gmail.com';
-    const fullSubject = encodeURIComponent(`[Portfolio Dispatch] ${subject} from ${name}`);
-    const fullBody = encodeURIComponent(
-      `Hello Shakti,\n\n${message}\n\nBest regards,\n${name}\n(Sent via Portfolio Contact Form)`
-    );
-
-    const mailtoUrl = `mailto:${emailRecipient}?subject=${fullSubject}&body=${fullBody}`;
-
-    if (statusMsg) {
-      statusMsg.className = 'dispatch-status-msg success';
-      statusMsg.textContent = 'Opening your email client with pre-formatted dispatch...';
+    // Email validation
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(emailInput.value.trim())) {
+      emailError.style.display = 'block';
+      emailInput.style.borderColor = '#ef4444';
+      isValid = false;
+    } else {
+      emailError.style.display = 'none';
+      emailInput.style.borderColor = '';
     }
 
-    // Trigger user's default email client
-    setTimeout(() => {
+    // Message validation
+    if (!messageInput.value.trim()) {
+      messageError.style.display = 'block';
+      messageInput.style.borderColor = '#ef4444';
+      isValid = false;
+    } else {
+      messageError.style.display = 'none';
+      messageInput.style.borderColor = '';
+    }
+
+    if (!isValid) return;
+
+    // Format mailto link
+    const recipient = 'shaktikumarsingh19300@gmail.com';
+    const subject = encodeURIComponent(subjectInput.value.trim() || 'Portfolio Contact Inquiry');
+    const bodyText = `Name: ${nameInput.value.trim()}\nEmail: ${emailInput.value.trim()}\n\nMessage:\n${messageInput.value.trim()}`;
+    const body = encodeURIComponent(bodyText);
+
+    const mailtoUrl = `mailto:${recipient}?subject=${subject}&body=${body}`;
+
+    if (successBanner) {
+      successBanner.style.display = 'block';
+      setTimeout(() => {
+        window.location.href = mailtoUrl;
+      }, 500);
+    } else {
       window.location.href = mailtoUrl;
-    }, 400);
+    }
   });
 }
 
 /* ==========================================================================
-   9. MOBILE NAVIGATION DRAWER
+   6. RESPONSIVE MOBILE NAVIGATION
    ========================================================================== */
 function initMobileNav() {
   const toggleBtn = document.getElementById('mobile-nav-toggle');
   const navMenu = document.getElementById('nav-menu');
+  const navLinks = document.querySelectorAll('.nav-menu .nav-link');
 
   if (!toggleBtn || !navMenu) return;
 
   toggleBtn.addEventListener('click', () => {
-    const isOpen = navMenu.classList.contains('open');
-    if (isOpen) {
-      navMenu.classList.remove('open');
-      toggleBtn.setAttribute('aria-expanded', 'false');
-    } else {
-      navMenu.classList.add('open');
-      toggleBtn.setAttribute('aria-expanded', 'true');
-    }
+    const isExpanded = toggleBtn.getAttribute('aria-expanded') === 'true';
+    toggleBtn.setAttribute('aria-expanded', !isExpanded);
+    navMenu.classList.toggle('open');
   });
 
-  // Close on outside click
-  document.addEventListener('click', (e) => {
-    if (navMenu.classList.contains('open') && !navMenu.contains(e.target) && !toggleBtn.contains(e.target)) {
+  navLinks.forEach(link => {
+    link.addEventListener('click', () => {
       navMenu.classList.remove('open');
       toggleBtn.setAttribute('aria-expanded', 'false');
-    }
+    });
+  });
+}
+
+/* ==========================================================================
+   7. CERTIFICATE MODAL LIGHTBOX
+   ========================================================================== */
+function initCertModal() {
+  const modal = document.getElementById('cert-modal');
+  if (!modal) return;
+
+  const openBtn = document.getElementById('btn-open-cert-modal');
+  const thumbBtn = document.getElementById('cert-thumb-btn');
+  const closeBtn = document.getElementById('cert-modal-close');
+
+  function openModal() {
+    modal.classList.add('open');
+    modal.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeModal() {
+    modal.classList.remove('open');
+    modal.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+  }
+
+  if (openBtn) openBtn.addEventListener('click', openModal);
+  if (thumbBtn) thumbBtn.addEventListener('click', openModal);
+  if (closeBtn) closeBtn.addEventListener('click', closeModal);
+
+  modal.addEventListener('click', (e) => {
+    if (e.target === modal) closeModal();
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeModal();
   });
 }

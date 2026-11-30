@@ -2291,3 +2291,126 @@ button {
 .ml-8 { margin-left: 8px; }
 .skill-links-row { display: flex; flex-direction: column; gap: 4px; }
 @media (max-width: 768px) { .cert-showcase-box { grid-template-columns: 1fr; } }
+
+
+/* -------------------- MISSING LAYOUT & UTILITY CLASSES (BUG FIX) -------------------- */
+
+/* Hero identity card */
+.hero-identity-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* Scroll label */
+.scroll-label {
+  font-size: 0.72rem;
+  font-family: var(--font-mono);
+  color: var(--text-muted);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* Footer status bar items */
+.footer-status-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.74rem;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+}
+.footer-dot {
+  color: var(--text-dim);
+  font-size: 0.6rem;
+  margin: 0 4px;
+}
+.footer-sub {
+  font-size: 0.74rem;
+  color: var(--text-dim);
+  font-family: var(--font-mono);
+}
+.footer-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.footer-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* About section evaluation target */
+.evaluation-target {
+  /* Semantic marker — no visual override needed */
+}
+
+/* Contributions section */
+.contributions-view {
+  /* Inherits page-view styles */
+}
+.repo-identity {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+/* Projects */
+.project-links-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 14px;
+}
+
+/* Education / Achievements two-column layout */
+.edu-column {
+  flex: 1 1 320px;
+  min-width: 0;
+}
+.achieve-column {
+  flex: 1 1 320px;
+  min-width: 0;
+}
+
+/* Timeline content block */
+.timeline-content {
+  flex: 1;
+  min-width: 0;
+}
+
+/* Zoom icon inside cert thumbnail */
+.zoom-icon {
+  font-size: 1.4rem;
+  line-height: 1;
+  pointer-events: none;
+}
+
+/* Contact form column */
+.contact-form-column {
+  flex: 1 1 340px;
+  min-width: 0;
+}
+
+/* meta-tag (generic utility) */
+.meta-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.74rem;
+  font-family: var(--font-mono);
+  color: var(--text-muted);
+  background: rgba(240,100,47,0.07);
+  border: 1px solid var(--border-subtle);
+  border-radius: 4px;
+  padding: 2px 8px;
+}
+
+@keyframes pulse-dot {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50%       { transform: scale(1.4); opacity: 0.6; }
+}
